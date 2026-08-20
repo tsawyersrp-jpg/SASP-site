@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Sawyer Applied Science and Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="mark">SASP</span> <span class="sub">Applied Science &amp; Performance</span></a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="peptides.html">Peptides</a>
+      <a href="supplements.html">Supplements</a>
+      <a href="ordering.html">Ordering</a>
+      <a href="faq.html">FAQ &amp; Community</a>
+      <a href="account.html" class="auth-nav-link" aria-current="page">Log In</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="peptides.html">Peptides</a>
+    <a href="supplements.html">Supplements</a>
+    <a href="ordering.html">Ordering</a>
+    <a href="faq.html">FAQ &amp; Community</a>
+    <a href="account.html" class="auth-nav-link">Log In</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="tight">
+    <div class="wrap">
+
+      <!-- Logged-out view -->
+      <div id="auth-view">
+        <span class="eyebrow">Account</span>
+        <h1>Log in or create an account</h1>
+        <p class="lede">An account lets you place peptide requests and see your order history in one place.</p>
+
+        <div class="grid grid-2" style="margin-top:32px; align-items:start;">
+          <div class="card">
+            <h3>Log in</h3>
+            <form id="login-form">
+              <div class="form-field">
+                <label for="li-email">Email</label>
+                <input id="li-email" name="email" type="email" required>
+              </div>
+              <div class="form-field">
+                <label for="li-password">Password</label>
+                <input id="li-password" name="password" type="password" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Log in</button>
+              <p id="login-error" class="form-note" style="color:#a5670f; margin-top:10px;"></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Create an account</h3>
+            <form id="signup-form">
+              <div class="form-field">
+                <label for="su-email">Email</label>
+                <input id="su-email" name="email" type="email" required>
+              </div>
+              <div class="form-field">
+                <label for="su-password">Password</label>
+                <input id="su-password" name="password" type="password" required minlength="6">
+              </div>
+              <button type="submit" class="btn btn-accent" style="width:100%; justify-content:center;">Create account</button>
+              <p id="signup-message" class="form-note" style="margin-top:10px;"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logged-in view -->
+      <div id="account-view" style="display:none;">
+        <span class="eyebrow">Account</span>
+        <h1 id="welcome-heading">Welcome back</h1>
+        <div class="hero-actions" style="margin-top:0; margin-bottom:32px;">
+          <a href="ordering.html" class="btn btn-primary">Place a new order</a>
+          <button id="logout-btn" class="btn btn-ghost">Log out</button>
+        </div>
+
+        <div class="section-head">
+          <span class="eyebrow">Order History</span>
+          <h2>Your requests</h2>
+        </div>
+        <div id="order-history"></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Sawyer Applied Science &amp; Performance</h4>
+        <p class="small" style="max-width:40ch;">Education-first resource for peptide therapy and performance supplementation.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="peptides.html">Peptides</a></li>
+          <li><a href="supplements.html">Supplements</a></li>
+          <li><a href="ordering.html">Ordering</a></li>
+          <li><a href="faq.html">FAQ &amp; Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@sawyerasp.com</li>
+          <li>Mon–Fri, 9am–5pm PT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-block">
+      <p><strong>Educational purposes only.</strong> Statements on this site have not been evaluated by the Food and Drug Administration. Nothing on this site constitutes medical advice or a prescription; consult a licensed healthcare provider before beginning any peptide or supplement protocol.</p>
+      <p>As an Amazon Associate, Sawyer Applied Science and Performance earns from qualifying purchases made through links on this site.</p>
+      <p>&copy; 2026 Sawyer Applied Science and Performance. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/script.js"></script>
+<script>
+  const authView = document.getElementById("auth-view");
+  const accountView = document.getElementById("account-view");
+  const welcomeHeading = document.getElementById("welcome-heading");
+  const orderHistoryEl = document.getElementById("order-history");
+
+  async function refreshView() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session) {
+      authView.style.display = "none";
+      accountView.style.display = "block";
+      welcomeHeading.textContent = `Welcome back, ${session.user.email}`;
+      loadOrders(session.user.id);
+    } else {
+      authView.style.display = "block";
+      accountView.style.display = "none";
+    }
+  }
+
+  async function loadOrders(userId) {
+    orderHistoryEl.innerHTML = '<p class="small">Loading order history…</p>';
+    const { data, error } = await supabaseClient
+      .from("orders")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      orderHistoryEl.innerHTML = `<p class="small">Couldn't load orders: ${error.message}</p>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      orderHistoryEl.innerHTML = '<p class="small">No orders yet. <a href="ordering.html">Place your first request →</a></p>';
+      return;
+    }
+    orderHistoryEl.innerHTML = data.map(o => `
+      <div class="card" style="margin-bottom:14px;">
+        <div class="label-card__row" style="border-top:none; padding-top:0;">
+          <span>Compound</span><span>${escapeHtml(o.compound)}</span>
+        </div>
+        <div class="label-card__row"><span>Status</span><span>${escapeHtml(o.status)}</span></div>
+        <div class="label-card__row"><span>Submitted</span><span>${new Date(o.created_at).toLocaleDateString()}</span></div>
+        ${o.notes ? `<p class="small" style="margin-top:10px;">${escapeHtml(o.notes)}</p>` : ""}
+      </div>
+    `).join("");
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("li-email").value;
+    const password = document.getElementById("li-password").value;
+    const errorEl = document.getElementById("login-error");
+    errorEl.textContent = "";
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) {
+      errorEl.textContent = error.message;
+    } else {
+      refreshView();
+    }
+  });
+
+  document.getElementById("signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("su-email").value;
+    const password = document.getElementById("su-password").value;
+    const msgEl = document.getElementById("signup-message");
+    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    if (error) {
+      msgEl.style.color = "#a5670f";
+      msgEl.textContent = error.message;
+    } else if (data.session) {
+      refreshView();
+    } else {
+      msgEl.style.color = "";
+      msgEl.textContent = "Check your email to confirm your account, then log in.";
+    }
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    refreshView();
+  });
+
+  refreshView();
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordering — Sawyer Applied Science and Performance</title>
+<meta name="description" content="How peptide ordering works at Sawyer ASP — request submission, Venmo payment, and fulfillment timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="mark">SASP</span> <span class="sub">Applied Science &amp; Performance</span></a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="peptides.html">Peptides</a>
+      <a href="supplements.html">Supplements</a>
+      <a href="ordering.html" aria-current="page">Ordering</a>
+      <a href="faq.html">FAQ &amp; Community</a>
+      <a href="account.html" class="auth-nav-link">Log In</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="peptides.html">Peptides</a>
+    <a href="supplements.html">Supplements</a>
+    <a href="ordering.html">Ordering</a>
+    <a href="faq.html">FAQ &amp; Community</a>
+    <a href="account.html" class="auth-nav-link">Log In</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="tight">
+    <div class="wrap">
+      <span class="eyebrow">Ordering</span>
+      <h1>Ordering runs on a conversation, not a cart.</h1>
+      <p class="lede">Peptide requests are reviewed individually before payment — there's no add-to-cart flow. Here's exactly what happens after you submit a request below.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="step">
+        <div class="step__num">1</div>
+        <div>
+          <h3>Submit a request</h3>
+          <p>Fill out the form below with the compound, quantity, and any relevant context. This writes directly to our internal order log.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <div>
+          <h3>We confirm availability &amp; price</h3>
+          <p>You'll get a reply — by email or text, your preference — confirming the compound is in stock and the total cost, usually within one business day.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <div>
+          <h3>Send payment via Venmo</h3>
+          <p>Once confirmed, payment is collected via Venmo to <strong>@Sawyer-ASP</strong>. Please include your order reference number in the payment note.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">4</div>
+        <div>
+          <h3>Fulfillment</h3>
+          <p>Orders ship or are prepared for pickup within 2–4 business days of confirmed payment. You'll receive tracking or pickup instructions directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hair">
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Request Form</span>
+            <h2>Start your order</h2>
+            <p>Requests are tied to your account so you can track them under Order History. Log in or create an account first if you haven't already.</p>
+          </div>
+        </div>
+
+        <div id="login-required" class="card" style="display:none;">
+          <h3>Log in to order</h3>
+          <p class="small">You'll need an account to submit a request and track it.</p>
+          <a href="account.html" class="btn btn-primary">Log in / Sign up</a>
+        </div>
+
+        <form id="order-form" class="card" style="display:none;">
+          <p class="form-note" style="margin-bottom:16px;">We'll follow up using the email on your account.</p>
+          <div class="form-field">
+            <label for="o-compound">Compound &amp; quantity</label>
+            <input id="o-compound" name="compound" type="text" placeholder="e.g. BPC-157, 5mg vial x2" required>
+          </div>
+          <div class="form-field">
+            <label for="o-notes">Notes (optional)</label>
+            <textarea id="o-notes" name="notes" placeholder="Anything relevant — timing, prior use, questions"></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%; justify-content:center;">Submit request</button>
+          <p class="form-note" style="margin-top:12px;">Submitting a request is not a purchase. No payment is collected here — you'll be contacted to confirm availability and pricing first.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Sawyer Applied Science &amp; Performance</h4>
+        <p class="small" style="max-width:40ch;">Education-first resource for peptide therapy and performance supplementation.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="peptides.html">Peptides</a></li>
+          <li><a href="supplements.html">Supplements</a></li>
+          <li><a href="ordering.html">Ordering</a></li>
+          <li><a href="faq.html">FAQ &amp; Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@sawyerasp.com</li>
+          <li>Mon–Fri, 9am–5pm PT</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-block">
+      <p><strong>Educational purposes only.</strong> Statements on this site have not been evaluated by the Food and Drug Administration. Products and information referenced are not intended to diagnose, treat, cure, or prevent any disease. Nothing on this site constitutes medical advice or a prescription; consult a licensed healthcare provider before beginning any peptide or supplement protocol.</p>
+      <p>As an Amazon Associate, Sawyer Applied Science and Performance earns from qualifying purchases made through links on this site. Supplement links through our Fullscript dispensary are part of a separate practitioner-affiliated program.</p>
+      <p>&copy; 2026 Sawyer Applied Science and Performance. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/script.js"></script>
+<script>
+  const orderForm = document.getElementById("order-form");
+  const loginRequired = document.getElementById("login-required");
+
+  async function gateOrderForm() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session) {
+      orderForm.style.display = "block";
+      loginRequired.style.display = "none";
+    } else {
+      orderForm.style.display = "none";
+      loginRequired.style.display = "block";
+    }
+  }
+  gateOrderForm();
+  supabaseClient.auth.onAuthStateChange(() => gateOrderForm());
+
+  if (orderForm) {
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) {
+        gateOrderForm();
+        return;
+      }
+
+      const compound = document.getElementById("o-compound").value.trim();
+      const notes = document.getElementById("o-notes").value.trim();
+
+      const { error } = await supabaseClient.from("orders").insert({
+        user_id: session.user.id,
+        compound,
+        notes,
+      });
+
+      if (error) {
+        alert("Something went wrong submitting your request: " + error.message);
+        return;
+      }
+
+      orderForm.innerHTML = '<p>Thanks — your request is in. We\'ll follow up at the contact on your account within one business day. You can track this request under <a href="account.html">My Account</a>.</p>';
+    });
+  }
+</script>
+</body>
+</html>
